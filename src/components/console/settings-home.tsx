@@ -23,6 +23,7 @@ import DialogTags from '@/components/console/dialog-tags'
 import DialogPreferences from '@/components/console/dialog-preferences'
 
 import { GlobalContext } from "@/components/console/global-context"
+import { usePortfolioRole } from "@/lib/use-portfolio-role"
 import { useState,useContext } from 'react';
 import { useLocation} from 'react-router-dom';
 import GraphTreeRadial from "@/components/console/graph-tree-radial"
@@ -67,6 +68,7 @@ export default function SettingsHome() {
   };
   const location = useLocation();
   const p_portfolio = location.pathname.split('/')[1]
+  const access = usePortfolioRole(p_portfolio)
 
   const [refresh, setRefresh] = useState(false);
 
@@ -107,7 +109,9 @@ export default function SettingsHome() {
                 <div className="flex items-center gap-4 px-6 py-6">
                   <Badge variant="portfolio">Portfolio</Badge>
                   <span className="flex items-center gap-1 group text-2xl font-semibold"> 
-                      {tree.portfolios[p_portfolio].name}    
+                      {tree.portfolios[p_portfolio].name}
+                      {access.canAdminister && (
+                      <>
                       <DialogPut 
                         selectedKey='name' 
                         selectedValue={tree.portfolios[p_portfolio].name} 
@@ -129,6 +133,8 @@ export default function SettingsHome() {
                         refreshUp={refreshAction}
                         title="Portfolio preferences"
                       />
+                      </>
+                      )}
                   </span>
                   <HoverCard>
                     <HoverCardTrigger><Braces className="h-5 w-5" /></HoverCardTrigger>

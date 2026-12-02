@@ -13,8 +13,9 @@ import {
 } from "lucide-react"
 
 import { useParams } from 'react-router-dom';
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useMemo } from 'react';
 import { GlobalContext } from "@/components/console/global-context"
+import { blueprintOrNameField } from "@/lib/console_utils"
 
 import DialogPost from "@/components/console/dialog-post"
 import DialogProfileName from "@/components/console/dialog-profile-name"
@@ -31,6 +32,7 @@ export const description =
 
 interface Blueprint {
   label: string;
+  fields?: Array<Record<string, unknown>>;
   // Add other properties as needed
   [key: string]: any; // This allows for additional dynamic properties if necessary
 }
@@ -145,6 +147,11 @@ export default function Account() {
     setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
   };
 
+  const createPortfolioBlueprint = useMemo(
+    () => blueprintOrNameField(blueprint, { label: "Portfolio", hint: "Portfolio name" }),
+    [blueprint],
+  );
+
   return (
         <div className="chart-wrapper mx-auto flex max-w-6xl flex-col flex-wrap items-start justify-center gap-6 p-6 sm:flex-row sm:p-8 overflow-y-auto max-h-[calc(100vh-40px)]">
       
@@ -160,7 +167,7 @@ export default function Account() {
                 <div className="text-xs text-muted-foreground"> 
                   <DialogPost
                               refreshUp={refreshAction}
-                              blueprint={blueprint}
+                              blueprint={createPortfolioBlueprint}
                               title={`Create a new Portfolio`}
                               instructions="Enter the name of the portfolio, you'll be able to add more information about it later"
                               path={`${import.meta.env.VITE_API_URL}/_auth/portfolios`}
@@ -287,7 +294,7 @@ export default function Account() {
               <CardHeader>
                 <CardTitle>Delete portfolio</CardTitle>
                 <CardDescription>
-                  Hide a portfolio by typing its id and its name. This is the only place in the console that can delete a portfolio.
+                  Hide a portfolio by typing its id and its name. Only an owner can delete a portfolio.
                 </CardDescription>
               </CardHeader>
               <CardContent>

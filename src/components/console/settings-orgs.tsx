@@ -15,6 +15,7 @@ import { GlobalContext } from "@/components/console/global-context"
 import OrgsCard from "@/components/console/orgs-card"
 import OrgProjectDialog from "@/components/console/home/org-project-dialog"
 import { PORTFOLIO_SCOPE_ORG, sortByName } from "@/lib/sort-entities"
+import { usePortfolioRole } from "@/lib/use-portfolio-role"
   
 export default function SettingsOrgs() {
 
@@ -26,6 +27,7 @@ export default function SettingsOrgs() {
 
   const location = useLocation();
   const p_portfolio = location.pathname.split('/')[1]
+  const access = usePortfolioRole(p_portfolio)
   
   const [createOpen, setCreateOpen] = useState(false);
 
@@ -44,6 +46,7 @@ export default function SettingsOrgs() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
+                {access.canAdminister ? (
                 <button
                   type="button"
                   className="flex flex-row items-center gap-3 text-sm text-muted-foreground hover:text-foreground"
@@ -52,6 +55,11 @@ export default function SettingsOrgs() {
                   <SquarePlus className="size-5" aria-hidden />
                   Create a new organization
                 </button>
+                ) : (
+                <div className="text-xs text-muted-foreground">
+                  The owner and maintainers can create organizations.
+                </div>
+                )}
                 <OrgProjectDialog
                   portfolioId={p_portfolio}
                   mode="create"
@@ -73,6 +81,7 @@ export default function SettingsOrgs() {
                       orgdoc={row}
                       teamsdict={tree?.portfolios[p_portfolio]?.teams}
                       portfolioid={p_portfolio}
+                      canAdminister={access.canAdminister}
                     />
                   ))
                 ) : (

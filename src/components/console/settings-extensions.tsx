@@ -16,6 +16,7 @@ import { GlobalContext } from "@/components/console/global-context"
 import ExtensionsCard from "@/components/console/extensions-card"
 import { sortByName } from "@/lib/sort-entities"
 import { installableId, portfolioCatalog } from "@/lib/auth-tree"
+import { usePortfolioRole } from "@/lib/use-portfolio-role"
 
 interface Tool {
   tool_id?: string;
@@ -60,6 +61,7 @@ export default function SettingsExtensions() {
 
   const location = useLocation();
   const p_portfolio = location.pathname.split('/')[1]
+  const access = usePortfolioRole(p_portfolio)
   //const p_setting = location.pathname.split('/')[3]
 
 
@@ -122,7 +124,7 @@ export default function SettingsExtensions() {
               <CardHeader>
                 <CardTitle>Extensions</CardTitle>
                 <CardDescription>
-                Installed tools and extensions in this portfolio. A tool marker means it still needs a reinstall.
+                Installed tools and extensions in this portfolio. A tool marker means it still needs a reinstall. The owner and maintainers can edit them and grant them to teams.
               </CardDescription>
               </CardHeader> 
             </Card>
@@ -140,6 +142,7 @@ export default function SettingsExtensions() {
                       teamsdict={tree?.portfolios[p_portfolio]?.teams}
                       orgsdict={tree?.portfolios[p_portfolio]?.orgs}
                       portfolioid={p_portfolio}
+                      canAdminister={access.canAdminister}
                     />
                   ))
                 ) : (

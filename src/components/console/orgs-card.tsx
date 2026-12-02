@@ -20,12 +20,13 @@ interface OrgMosaicProps {
   orgdoc: any; 
   teamsdict: any;
   portfolioid: string;
+  canAdminister?: boolean;
 }
 
 
 
 
-export default function OrgsCard({orgdoc,teamsdict,portfolioid}: OrgMosaicProps) {
+export default function OrgsCard({orgdoc,teamsdict,portfolioid,canAdminister = false}: OrgMosaicProps) {
 
   const context = useContext(GlobalContext);
   const loadTree = context?.loadTree;
@@ -57,7 +58,7 @@ export default function OrgsCard({orgdoc,teamsdict,portfolioid}: OrgMosaicProps)
                    {orgdoc.name}
                     <span 
                       className={
-                        teamsdict
+                        canAdminister && teamsdict
                           ? 'flex items-center gap-2'
                           : 'flex items-center gap-2 hidden'
                       }

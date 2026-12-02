@@ -14,6 +14,7 @@ interface TeamToolRolesProps {
   /** Currently assigned roles for this team+tool (teams[t].tools[tool].roles). */
   assignedRoles: string[];
   refreshUp: () => void;
+  readOnly?: boolean;
 }
 
 export default function TeamToolRoles({
@@ -24,6 +25,7 @@ export default function TeamToolRoles({
   availableRoles,
   assignedRoles,
   refreshUp,
+  readOnly = false,
 }: TeamToolRolesProps) {
   const context = useContext(GlobalContext);
   if (!context) {
@@ -99,8 +101,10 @@ export default function TeamToolRoles({
           <button
             key={roleId}
             type="button"
-            disabled={busy}
-            onClick={() => toggleRole(roleId, checked)}
+            disabled={busy || readOnly}
+            onClick={() => {
+              if (!readOnly) toggleRole(roleId, checked);
+            }}
             title={
               checked
                 ? `Remove "${roleId}" from ${teamName}`

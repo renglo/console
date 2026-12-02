@@ -7,12 +7,13 @@ import {
 } from "@/components/ui/card"
 
 import { GlobalContext } from "@/components/console/global-context"
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useMemo } from 'react';
 import { useParams,useLocation } from 'react-router-dom';
 
 import TeamCard from "@/components/console/team-card"
 import DialogPost from "@/components/console/dialog-post"
 import { sortByName } from "@/lib/sort-entities"
+import { blueprintOrNameField } from "@/lib/console_utils"
 
 
 interface Blueprint {
@@ -79,6 +80,11 @@ export default function SettingsTeams() {
     setRefresh(prev => !prev); // Toggle the `refresh` state to trigger useEffect
   };
 
+  const createTeamBlueprint = useMemo(
+    () => blueprintOrNameField(blueprint, { label: "Team", hint: "Team name" }),
+    [blueprint],
+  );
+
 
   return (
           <div className="grid gap-6 overflow-y-auto max-h-[calc(100vh-180px)]">
@@ -86,13 +92,13 @@ export default function SettingsTeams() {
               <CardHeader>
                 <CardTitle>Teams</CardTitle>
                 <CardDescription>
-                  A team is a group of people that operate across the organizations in your portfolio.
+                  A team is a group of people that operate across the organizations in your portfolio. Anyone here can create a team and invite people. Granting an extension, a role, or an organization stays with the owner and maintainers.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <DialogPost
                             refreshUp={refreshAction}
-                            blueprint={blueprint}
+                            blueprint={createTeamBlueprint}
                             title={`Create a new Team`}
                             instructions="Enter the name of your new team, you'll be able to add more information about it later"
                             path={`${import.meta.env.VITE_API_URL}/_auth/teams/${p_portfolio}`}

@@ -30,6 +30,7 @@ import SettingsTeams from "@/components/console/settings-teams"
 import SettingsExtensions from "@/components/console/settings-extensions"
 import SettingsOrgs from "@/components/console/settings-orgs"
 import SettingsHome from "@/components/console/settings-home"
+import SettingsOwnership from "@/components/console/settings-ownership"
 import HomePage from "@/components/console/home/home-page"
 import Token from "@/components/console/token"
 
@@ -57,6 +58,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/extensions" element={isAuthenticated() ? <Extensions /> : <Navigate replace to="/login" />} />
             <Route path=":portfolio/settings" element={isAuthenticated() ? <AppSettings /> : <Navigate replace to="/login" />}>
               <Route index element={<SettingsExtensions />} />
+              <Route path="ownership" element={<SettingsOwnership />} />
               <Route path="teams" element={<SettingsTeams />} />
               <Route path="orgs" element={<SettingsOrgs />} />
               <Route path="tools" element={<SettingsExtensions />} />

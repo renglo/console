@@ -43,7 +43,7 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import {GlobalContext} from "@/components/console/global-context"
 import { cn } from "@/lib/utils";
-import { parseBlueprintSourceSpec } from "@/lib/console_utils";
+import { fieldLayer, parseBlueprintSourceSpec } from "@/lib/console_utils";
 import {
   DOCUMENT_ACCEPT,
   isAcceptedDocumentFile,
@@ -1512,9 +1512,10 @@ export default function FormPost({
   useEffect(() => {
       const updateBlueprint = async () => {  
         
+          const rawFields = Array.isArray(blueprint?.fields) ? blueprint.fields : [];
           setFields(
-            blueprint.fields
-              .filter(field => Number(field.layer) <= 0)
+            rawFields
+              .filter(field => fieldLayer(field) <= 0)
               .map(field => ({
                 ...field,
                 type: field.type as "string" | "number" | "integer" | "float" | "timestamp" | "array" | "object",

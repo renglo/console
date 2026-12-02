@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import DialogPut from '@/components/console/dialog-put';
 import DialogTags from '@/components/console/dialog-tags';
 import DialogPreferences from '@/components/console/dialog-preferences';
+import { usePortfolioRole } from '@/lib/use-portfolio-role';
 
 export default function AppSettings() {
   const context = useContext(GlobalContext);
@@ -19,6 +20,7 @@ export default function AppSettings() {
   const p_setting = location.pathname.split('/')[3];
   const portfolio = tree?.portfolios?.[p_portfolio];
   const portfolioApi = `${import.meta.env.VITE_API_URL}/_auth/portfolios/${p_portfolio}`;
+  const access = usePortfolioRole(p_portfolio);
 
   const [refresh, setRefresh] = useState(false);
 
@@ -35,7 +37,7 @@ export default function AppSettings() {
             <span className="shrink-0">
               Settings for {portfolio?.name ?? '…'}
             </span>
-            {portfolio && (
+            {portfolio && access.canAdminister && (
               <span
                 className="inline-flex shrink-0 items-center gap-0.5"
                 role="toolbar"
@@ -72,6 +74,14 @@ export default function AppSettings() {
             className="grid gap-4 text-sm text-muted-foreground"
             x-chunk="dashboard-04-chunk-0"
           >
+            <Link
+              to={`/${p_portfolio}/settings/ownership`}
+              className={
+                p_setting === 'ownership' ? 'font-semibold text-primary' : ''
+              }
+            >
+              Ownership
+            </Link>
             <Link
               to={`/${p_portfolio}/settings/orgs`}
               className={

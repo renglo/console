@@ -134,6 +134,40 @@ export function isBlueprintTableField(field: { layer?: unknown; level?: unknown 
     return fieldLayer(field) <= 0;
 }
 
+/** Keep a loaded blueprint. If it has no creatable fields, supply a required name. */
+export function blueprintOrNameField<T extends { label?: string; fields?: unknown }>(
+    blueprint: T,
+    fallback: { label: string; hint: string },
+): T {
+    const fields = Array.isArray(blueprint?.fields) ? blueprint.fields : [];
+    const creatable = fields.filter(
+        (field) =>
+            field !== null &&
+            typeof field === "object" &&
+            fieldLayer(field as { layer?: unknown }) <= 0,
+    );
+    if (creatable.length > 0) return blueprint;
+    return {
+        ...blueprint,
+        label: blueprint?.label || fallback.label,
+        fields: [
+            {
+                id: "name",
+                name: "name",
+                label: "Name",
+                hint: fallback.hint,
+                layer: "0",
+                order: "1",
+                widget: "text",
+                type: "string",
+                required: true,
+                cardinality: "single",
+                default: "",
+            },
+        ],
+    };
+}
+
 /**
  * Normalize API values that may be JSON objects/arrays or a JSON/Python-ish string.
  * Used for blueprint fields stored as textarea (e.g. hooks, slots) when the backend returns parsed JSON.

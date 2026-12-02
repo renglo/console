@@ -140,9 +140,9 @@ export default function DeletePortfolioMosaic() {
         <DialogHeader>
           <DialogTitle>Delete portfolio</DialogTitle>
           <DialogDescription>
-            Type the portfolio id, its current name, and the id again. The name
-            is not shown here. This hides the portfolio. Its data and
-            relationships are kept.
+            Type the portfolio id, its current name, and the id again. Only an
+            owner can delete a portfolio. The name is not shown here. This
+            hides the portfolio. Its data and relationships are kept.
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="rounded-md border p-6">

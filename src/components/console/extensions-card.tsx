@@ -22,6 +22,7 @@ interface ExtensionsCardProps {
   teamsdict: any;
   orgsdict: any;
   portfolioid: string;
+  canAdminister?: boolean;
 }
 
 interface ToolOrgAccess {
@@ -52,6 +53,7 @@ export default function ExtensionsCard({
   teamsdict,
   orgsdict,
   portfolioid,
+  canAdminister = false,
 }: ExtensionsCardProps) {
   const [refresh, setRefresh] = useState(false);
 
@@ -80,7 +82,7 @@ export default function ExtensionsCard({
               {entityType}
             </Badge>
             {extensiondoc.name}
-            <span className={teamsdict ? "flex items-center gap-2" : "hidden"}>
+            <span className={canAdminister && teamsdict ? "flex items-center gap-2" : "hidden"}>
               <DialogPut
                 selectedKey="name"
                 selectedValue={extensiondoc.name}
@@ -170,12 +172,17 @@ export default function ExtensionsCard({
                         availableRoles={extensiondoc.roles || []}
                         assignedRoles={teamInstallableAccess(row, extensionId).roles || []}
                         refreshUp={refreshAction}
+                        readOnly={!canAdminister}
                       />
                     </td>
 
                     {orgEntries.length ? (
                       orgEntries.map(([orgId, org]) =>
-                        teamInstallableAccess(row, extensionId).orgs?.includes(orgId) ? (
+                        !canAdminister ? (
+                          <td key={orgId} className="border border-gray-300 p-2 text-left align-middle text-xxs text-muted-foreground">
+                            {teamInstallableAccess(row, extensionId).orgs?.includes(orgId) ? "Granted" : "—"}
+                          </td>
+                        ) : teamInstallableAccess(row, extensionId).orgs?.includes(orgId) ? (
                           <td key={orgId} className="border border-gray-300 p-2 text-left align-middle">
                             <DialogSwitch
                               refreshUp={refreshAction}
