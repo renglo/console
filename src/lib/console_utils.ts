@@ -217,9 +217,18 @@ export interface Blueprint {
 export function getBlueprintIndexPathFieldSet(
     blueprint: Blueprint | null | undefined,
 ): Set<string> {
-    const path = blueprint?.indexes?.path;
-    if (!Array.isArray(path)) return new Set();
     const out = new Set<string>();
+    const fields = blueprint?.fields;
+    if (Array.isArray(fields)) {
+        for (const field of fields) {
+            if (field && typeof field.name === "string" && typeof field.index === "string" && field.index) {
+                out.add(field.name);
+            }
+        }
+    }
+    if (out.size) return out;
+    const path = blueprint?.indexes?.path;
+    if (!Array.isArray(path)) return out;
     for (const p of path) {
         if (typeof p === "string" && p.length > 0) out.add(p);
     }
